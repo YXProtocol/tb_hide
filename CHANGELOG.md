@@ -7,11 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [0.1.0] - 2026-10-
+## [0.2.0] - 2026-12-24
+
+### Added
+
+- Global switch to control whether `tb_hide` functions to ease debug.
+
+- More specific type annotations.
+
+## [0.1.0] - 2026-10-07
 
 ### Added
 
 - Initial release
 
-[Unreleased]: https://github.com/YXProtocol/tb_hide/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/YXProtocol/tb_hide/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/YXProtocol/tb_hide/releases/tag/v0.2.0
 [0.1.0]: https://github.com/YXProtocol/tb_hide/releases/tag/v0.1.0

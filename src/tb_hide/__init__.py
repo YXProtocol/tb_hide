@@ -6,6 +6,11 @@ to hide designated traceback frame(s).
 
 Attributes
 ----------
+shutdown : bool
+    The global switch controls whether `tb_hide` functions.
+    Default value: `False`.
+    If be set as `True`, this module won't hide traceback frames.
+    May useful for debug.
 HideMode : type[Enum]
     The type of mode to designate traceback frame(s) to be hidden.
 
@@ -17,18 +22,23 @@ tb_hide : Callable
 
 from functools import wraps
 from typing import Any, Callable, Iterable, overload
+from typing import TypeVar, ParamSpec
 
 from .hide import HIDE, HideMode
 
-__version__ = '0.1.1'
+__version__ = '0.2.0'
 __author__ = 'YXProtocol'
 
+P = ParamSpec("P")
+R = TypeVar("R")
+F = TypeVar("F", bound=Callable[..., Any])
+shutdown: bool = False
 
 @overload
-def tb_hide(func: Callable, /, *,
+def tb_hide(func: Callable[P, R], /, *,
             exceptions: Iterable[type[Exception]] = (Exception,),
             mode: HideMode = HideMode.HERE
-            ) -> Callable:
+            ) -> Callable[P, R]:
     ...
 
 
@@ -36,14 +46,14 @@ def tb_hide(func: Callable, /, *,
 def tb_hide(*,
             exceptions: Iterable[type[Exception]] = (Exception,),
             mode: HideMode = HideMode.HERE
-            ) -> Callable[[Callable], Callable]:
+            ) -> Callable[[F], F]:
     ...
 
 
-def tb_hide(function: Callable | None = None, /, *,
+def tb_hide(function: Callable[P, R] | None = None, /, *,
             exceptions: Iterable[type[Exception]] = (Exception,),
             mode: HideMode = HideMode.HERE
-            ) -> Callable | Callable[[Callable], Callable]:
+            ) -> Callable[P, R] | Callable[[F], F]:
     """Decorator to hide traceback frame(s).
 
     A decorator to hide traceback frame(s).
@@ -71,13 +81,15 @@ def tb_hide(function: Callable | None = None, /, *,
     exc_tuple: tuple[type[Exception], ...] = tuple(exceptions)
 
     def deco(func: Callable) -> Callable:
+        global shutdown
         @wraps(func)
         def wrapper(*args: Any, **kwargs: Any):
             try:
                 return func(*args, **kwargs)
             except exc_tuple as exc:
                 exc.__traceback__ = exc.__traceback__.tb_next  # type: ignore
-                HIDE[mode](exc, func)
+                if not shutdown:
+                    HIDE[mode](exc, func)
                 raise
             except Exception as exc:
                 exc.__traceback__ = exc.__traceback__.tb_next  # type: ignore
@@ -89,4 +101,4 @@ def tb_hide(function: Callable | None = None, /, *,
     return deco
 
 
-__all__ = ["HideMode", "tb_hide"]
+__all__ = ["HideMode", "tb_hide", "deco_func"]
