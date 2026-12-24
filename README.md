@@ -5,7 +5,7 @@ A Python package for traceback frame hiding.
 ## Installation
 
 ```bash
-pip install -e .
+pip install tb_hide
 ```
 
 ## Usage
