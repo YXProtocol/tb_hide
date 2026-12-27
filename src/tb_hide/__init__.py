@@ -26,7 +26,7 @@ from typing import TypeVar, ParamSpec
 
 from .hide import HIDE, HideMode
 
-__version__ = '0.2.1'
+__version__ = '0.2.2'
 __author__ = 'YXProtocol'
 
 P = ParamSpec("P")
@@ -101,4 +101,4 @@ def tb_hide(function: Callable[P, R] | None = None, /, *,
     return deco
 
 
-__all__ = ["HideMode", "tb_hide", "deco_func"]
+__all__ = ["HideMode", "tb_hide"]
